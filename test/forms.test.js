@@ -15,12 +15,21 @@ before(async () => {
   await wait();
 });
 
+// Adobe Reader locks every field of a changed PDF that still carries usage rights (/Perms /UR3) or SigFlags
+function assertEditable(doc) {
+  assert.equal(doc.catalog.get(PDFLib.PDFName.of('Perms')), undefined, 'no stale usage-rights signature');
+  assert.equal(doc.getForm().acroForm.dict.get(PDFLib.PDFName.of('SigFlags')), undefined, 'no append-only flag');
+  assert.deepEqual(doc.getForm().getFields().filter(f => f.isReadOnly()).map(f => f.getName()), [], 'no read-only fields');
+}
+
 async function download(form, traveller) {
   d.querySelector(`[data-fill="${form}"][data-tid="${traveller}"]`).click();
   for (let i = 0; i < 40 && d.querySelector(`[data-fill="${form}"][data-tid="${traveller}"]`).disabled; i++) await wait(100);
   const req = saved.at(-1);
   assert.equal(d.querySelector('#official').dataset.issues, '', 'every mapped field exists in the PDF');
-  return { name: req.filename, form: (await PDFLib.PDFDocument.load(await bytes(req.data))).getForm() };
+  const doc = await PDFLib.PDFDocument.load(await bytes(req.data));
+  assertEditable(doc);
+  return { name: req.filename, form: doc.getForm() };
 }
 
 test(`forms panel lists each traveller (${realForms ? 'real official PDFs' : 'stand-in PDFs'})`, () => {
