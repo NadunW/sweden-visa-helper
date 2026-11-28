@@ -125,3 +125,17 @@ test('start blank resets to one empty traveller', () => {
   assert.equal(d.querySelectorAll('.tcard').length, 1);
   assert.match(text('#alerts'), /Add arrival and departure dates/);
 });
+
+test('Next and Back buttons step through the sections in order', () => {
+  const visible = () => [...d.querySelectorAll('[data-view]')].filter(s => !s.hidden).map(s => s.dataset.view);
+  const go = label => [...d.querySelectorAll('#stepnav button')].find(b => b.textContent.startsWith(label)).click();
+  w.location.hash = 'trip'; d.querySelector('#tabs button[data-v="trip"]').click();
+  assert.deepEqual(visible(), ['trip']);
+  assert.equal(d.querySelectorAll('#stepnav button').length, 1, 'no Back on the first step');
+  assert.match(text('#stepnav'), /Next: Travellers/);
+  for (const v of ['travellers', 'checklist', 'letters', 'plan', 'data']) { go('Next'); assert.deepEqual(visible(), [v]); }
+  assert.equal(d.querySelector('#tabs button[data-v="data"]').getAttribute('aria-selected'), 'true');
+  assert.doesNotMatch(text('#stepnav'), /Next/, 'no Next on the last step');
+  go('← Back'); assert.deepEqual(visible(), ['plan']);
+  assert.match(text('#stepnav'), /Back: Letters.*Next: Save & sync/);
+});
