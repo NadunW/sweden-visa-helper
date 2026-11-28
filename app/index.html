@@ -439,6 +439,8 @@ const fillPdf=async(k,map)=>{const P=await pdfLib(),doc=await P.PDFDocument.load
  for(const [n,v] of Object.entries(map.text)){if(!v)continue;try{form.getTextField(n).setText(pdfSafe(v))}catch(e){miss.push(n)}}
  for(const [n,v] of Object.entries(map.check)){if(!v)continue;try{form.getCheckBox(n).check()}catch(e){miss.push(n)}}
  for(const [n,v] of Object.entries(map.radio)){if(!v)continue;try{form.getRadioGroup(n).select(v)}catch(e){miss.push(n)}}
+ // Some official PDFs store a field box upside down (e.g. 119031 field 19 'Telephone no'); the text would then be drawn outside it
+ for(const fd of form.getFields())for(const wd of fd.acroField.getWidgets()){const r=wd.getRectangle();if(r.width<0||r.height<0)wd.setRectangle({x:Math.min(r.x,r.x+r.width),y:Math.min(r.y,r.y+r.height),width:Math.abs(r.width),height:Math.abs(r.height)})}
  try{form.updateFieldAppearances(await doc.embedFont(P.StandardFonts.Helvetica))}catch(e){}
  $('#official').dataset.issues=miss.join('|');return doc.save()};
 const nameParts=(full,sur)=>{const f=String(full||'').trim().replace(/\s+/g,' ');let su=String(sur||'').trim();if(!su){const p=f.split(' ');su=p.length>1?p.at(-1):f}const g=f.toLowerCase().endsWith(su.toLowerCase())?f.slice(0,f.length-su.length).trim():f;return {sur:su,given:g}};
