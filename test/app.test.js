@@ -1,10 +1,6 @@
 const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { JSDOM } = require('jsdom');
-const { JSZip } = require('./helpers');
-const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
+const { JSZip, makeDom, until } = require('./helpers');
 let w, d, errors;
 const saved = [];
 
@@ -14,20 +10,12 @@ const bytes = async data => (data && typeof data.arrayBuffer === 'function' ? Bu
 const text = sel => d.querySelector(sel).textContent.replace(/\s+/g, ' ');
 
 before(async () => {
-  errors = [];
-  const dom = new JSDOM(html, {
-    runScripts: 'dangerously',
-    url: 'https://example.test/',
-    beforeParse(win) {
-      win.JSZip = JSZip;
-      // Stand-in for the artifact runtime's downloads capability
-      win.claude = { use: async name => name === 'downloads'
-        ? { save: async req => { saved.push(req); return { status: 'saved' }; } }
-        : null };
-    }
-  });
-  w = dom.window; d = w.document;
-  w.addEventListener('error', e => errors.push(e.message));
+  ({ w, d, errors } = makeDom(win => {
+    // Stand-in for the artifact runtime's downloads capability
+    win.claude = { use: async name => name === 'downloads'
+      ? { save: async req => { saved.push(req); return { status: 'saved' }; } }
+      : null };
+  }));
   await wait();
 });
 
@@ -89,8 +77,9 @@ test('downloads a Word (.docx) letter', async () => {
 });
 
 test('downloads the complete package as one ZIP in Embassy order', async () => {
+  const before = saved.length;
   d.querySelector('#dlPkg').click();
-  await wait(800);
+  await until(() => saved.length > before && !d.querySelector('#dlPkg').disabled);
   const req = saved.at(-1);
   assert.match(req.filename, /^Sweden-visa-package-.*\.zip$/);
   const z = await JSZip.loadAsync(await bytes(req.data));

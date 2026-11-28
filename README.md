@@ -15,8 +15,20 @@ Since 1 June 2026, applications from Sri Lanka are submitted at **VFS Global Swe
 - **Uploads:** attach scans (PDF or images) to any checklist item
 - **Google sign-in (optional):** saves details and uploads in a `Sweden Visa Helper` folder in the user's own Google Drive, so they can continue on any device
 - **Complete package:** one ZIP with every upload in Embassy order, one folder per person, all letters as Word (.docx), and a README index of what's missing
+- **Pre-filled official forms:** invitation form **241011** (one per traveller, signed by the host) and the Schengen application form **119031**, filled in the browser with [pdf-lib](https://pdf-lib.js.org/) from the entered details; the PDFs stay editable
 - **Letters:** host invitation cover letter, applicant cover letters, travel itinerary and document index, with Copy and Download as Word (.docx)
 - **Checks:** warns about stays over 90 days, passports expiring too soon or older than 10 years, and late applications
+
+## Pre-filled official forms
+
+The **Letters** tab has a download button for each traveller's pre-filled forms, and the ZIP package includes them (241011 in the host's folder, 119031 in each traveller's folder). The "Still empty" note lists details the forms need that haven't been entered yet.
+
+- The official PDFs are downloaded at build time by `scripts/fetch-forms.sh` into `app/forms/` (not committed). If that fails, the app tries the official URL directly.
+- Filling happens entirely in the browser; nothing is sent anywhere.
+- `test/form-fields.js` records every field name in both PDFs. CI fills the real downloaded forms and checks the values; locally, tests use stand-in PDFs with the same fields.
+- If Migrationsverket or VFS publish a new version of a form, run `npm run fetch-forms` and the tests. A renamed field shows up as a test failure.
+
+Always check the filled forms before signing. You are responsible for what you submit.
 
 ## Where data is stored
 

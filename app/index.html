@@ -113,6 +113,9 @@ table.fees{border-collapse:collapse;width:100%}
 .chip .x{border:0;background:transparent;color:var(--quiet);font-size:18px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer}
 .chip .x:hover{color:var(--red)}
 .pkg .row{justify-content:space-between;align-items:flex-start}
+.fh{grid-column:1/-1;font-size:17px;margin:10px 0 -4px;padding-top:14px;border-top:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.frow .n{color:var(--quiet);font-size:14px}
 .gbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px;font-size:14px;color:#d6e6f5}
 .gbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:0;border-radius:22px;background:#fff;color:#1f1f1f;font:600 15px Inter,sans-serif;cursor:pointer}
 .gbtn svg{width:18px;height:18px;flex:none}
@@ -180,6 +183,7 @@ table.fees{border-collapse:collapse;width:100%}
   </section>
 
   <section data-view="letters">
+    <div class="panel" id="official"></div>
     <div class="docs">
       <div class="doclist" id="doclist" role="group" aria-label="Documents"></div>
       <div>
@@ -215,7 +219,7 @@ table.fees{border-collapse:collapse;width:100%}
     </div>
     <div class="panel foot">
       <h3 style="margin-bottom:8px">Official sources</h3>
-      <p><a href="https://visa.vfsglobal.com/lka/en/swe">VFS Global – Sweden in Sri Lanka</a> · <a href="https://visa.vfsglobal.com/lka/en/swe/book-an-appointment">Book an appointment</a> · <a href="https://assets.ctfassets.net/xxg4p8gt3sg6/4t6pINDUK6VbiEThiQgoTJ/1388464ec236abd28beea855a18f7212/Visiting_Relatives_And_Friends_Visa.pdf">Embassy checklist (PDF)</a> · <a href="https://assets.ctfassets.net/xxg4p8gt3sg6/1bgBfBR18DvGYHd9bhvFpE/de669d6afd5657f806bbbcce23209f86/sweden-visa-application-form-english.pdf">Application form 119031</a> · <a href="https://assets.ctfassets.net/xxg4p8gt3sg6/5qdZit4VeQr6yGII56mxxE/f2f989a998bfb9b6e47ed2380642fd94/Invitation_%C3%A2___Before_application_for_Schengen_visa_-_241011.pdf">Invitation form 241011</a> · <a href="https://www.skatteverket.se/privat/folkbokforing/personbevis/personbevisen/invitationinbjudan.5.361dc8c15312eff6fd15ea3.html">Skatteverket personbevis "Inbjudan"</a> · <a href="https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa/flikar/important-to-know.html">Migrationsverket – visits up to 90 days</a></p>
+      <p><a href="https://visa.vfsglobal.com/lka/en/swe">VFS Global – Sweden in Sri Lanka</a> · <a href="https://visa.vfsglobal.com/lka/en/swe/book-an-appointment">Book an appointment</a> · <a href="https://assets.ctfassets.net/xxg4p8gt3sg6/4t6pINDUK6VbiEThiQgoTJ/1388464ec236abd28beea855a18f7212/Visiting_Relatives_And_Friends_Visa.pdf">Embassy checklist (PDF)</a> · <a href="https://assets.ctfassets.net/xxg4p8gt3sg6/1bgBfBR18DvGYHd9bhvFpE/de669d6afd5657f806bbbcce23209f86/sweden-visa-application-form-english.pdf">Application form 119031</a> · <a href="https://www.migrationsverket.se/download/18.2cd2e409193b84c506a3624e/1738228006294/241011_Inbjudan_en.pdf">Invitation form 241011</a> · <a href="https://www.skatteverket.se/privat/folkbokforing/personbevis/personbevisen/invitationinbjudan.5.361dc8c15312eff6fd15ea3.html">Skatteverket personbevis "Inbjudan"</a> · <a href="https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa/flikar/important-to-know.html">Migrationsverket – visits up to 90 days</a></p>
       <p>Rules checked 27 November 2026. This helper organises your documents; it does not guarantee a visa. The Embassy may ask for more.</p>
     </div>
   </section>
@@ -244,10 +248,10 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 
 const SAMPLE={sample:true,checks:{},
  trip:{arrive:'2027-04-15',depart:'2027-06-28',from:'Colombo (CMB)',to:'Stockholm Arlanda (ARN)',flightOut:'',flightBack:'',purpose:'a family visit, to spend time with us and their grandchildren',payer:'host',plans:'Family time at home in Uppsala, day trips to Stockholm',other:''},
- host:{name:'Kasun Perera',gender:'male',pnr:'19880312-1234',street:'Svartbäcksgatan 10',city:'753 20 Uppsala',phone:'+46 70 123 45 67',email:'kasun.perera@example.com',status:'citizen',job:'Software engineer',employer:'Example Tech AB',salary:'52000'},
+ host:{name:'Kasun Perera',gender:'male',pnr:'19880312-1234',street:'Svartbäcksgatan 10',city:'753 20 Uppsala',phone:'+46 70 123 45 67',email:'kasun.perera@example.com',status:'citizen',job:'Software engineer',employer:'Example Tech AB',salary:'52000',citizenship:'Swedish',employedSince:'2016'},
  travellers:[
-  {id:'t1',name:'Sunil Perera',relation:'Father',dob:'1956-06-02',nic:'195615400123',passport:'N1234567',issued:'2022-03-10',expiry:'2032-03-09',address:'No. 24, Temple Road, Kandy',phone:'+94 77 123 4567',status:'retired',occupation:'Ceylon Electricity Board',income:'85000',ties:'I own our family home in Kandy, and our younger daughter and her family live near us.'},
-  {id:'t2',name:'Kamala Perera',relation:'Mother',dob:'1959-11-20',nic:'195982500456',passport:'N7654321',issued:'2021-08-05',expiry:'2031-08-04',address:'No. 24, Temple Road, Kandy',phone:'+94 77 765 4321',status:'retired',occupation:'teaching (Government school)',income:'60000',ties:'Our home in Kandy is jointly owned with my husband, and our younger daughter lives nearby.'}]};
+  {id:'t1',name:'Sunil Perera',relation:'Father',dob:'1956-06-02',sex:'Male',placeOfBirth:'Kandy',marital:'Married',email:'sunil.perera@example.com',nic:'195615400123',passport:'N1234567',issued:'2022-03-10',expiry:'2032-03-09',address:'No. 24, Temple Road, Kandy',phone:'+94 77 123 4567',status:'retired',occupation:'Ceylon Electricity Board',income:'85000',ties:'I own our family home in Kandy, and our younger daughter and her family live near us.'},
+  {id:'t2',name:'Kamala Perera',relation:'Mother',dob:'1959-11-20',sex:'Female',placeOfBirth:'Matale',marital:'Married',email:'',nic:'195982500456',passport:'N7654321',issued:'2021-08-05',expiry:'2031-08-04',address:'No. 24, Temple Road, Kandy',phone:'+94 77 765 4321',status:'retired',occupation:'teaching (Government school)',income:'60000',ties:'Our home in Kandy is jointly owned with my husband, and our younger daughter lives nearby.'}]};
 const blankT=()=>({id:uid(),name:'',relation:'Father',dob:'',nic:'',passport:'',issued:'',expiry:'',address:'',phone:'',status:'retired',occupation:'',income:'',ties:''});
 const BLANK=()=>({sample:false,checks:{},trip:{arrive:'',depart:'',from:'Colombo (CMB)',to:'Stockholm Arlanda (ARN)',flightOut:'',flightBack:'',purpose:'a family visit',payer:'host',plans:'',other:''},host:{name:'',gender:'male',pnr:'',street:'',city:'',phone:'',email:'',status:'citizen',job:'',employer:'',salary:''},travellers:[blankT()]});
 
@@ -260,15 +264,21 @@ const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(LS,JSON.stringif
 
 const TRIP_F=[['arrive','Arrival in Sweden','date'],['depart','Departure from Sweden','date'],['from','Flying from'],['to','Arriving at'],['flightOut','Outbound flight','text','e.g. UL 503 via Doha'],['flightBack','Return flight','text'],
  ['payer','Who pays','select',[['host','Host pays everything'],['accom','Travellers pay flights; host pays stay and daily costs'],['self','Travellers pay; host gives free accommodation']]],
- ['purpose','Purpose of the visit','text'],['plans','Plans during the stay (for the itinerary)','textarea'],['other','Other Schengen countries, if any','text','Sweden must be the main destination']];
+ ['purpose','Purpose of the visit','text'],['plans','Plans during the stay (for the itinerary)','textarea'],['other','Other Schengen countries, if any','text','Sweden must be the main destination'],
+ ['entries','Entries requested','select',[['Single entry','Single entry'],['Two entries','Two entries'],['Multiple entries','Multiple entries']]],['firstEntry','Schengen country of first entry','text','Sweden']];
 const HOST_F=[['name','Full name'],['gender','You are their','select',[['male','Son / brother (male)'],['female','Daughter / sister (female)']]],['pnr','Personal identity number','text','YYYYMMDD-XXXX'],['status','Status in Sweden','select',[['citizen','Swedish citizen'],['permanent','Permanent residence permit'],['temporary','Temporary residence permit']]],
- ['street','Street address'],['city','Postcode and city'],['phone','Phone'],['email','Email'],['job','Job title'],['employer','Employer'],['salary','Monthly gross salary (SEK)','text']];
+ ['street','Street address'],['city','Postcode and city'],['phone','Phone'],['email','Email'],['job','Job title'],['employer','Employer'],['salary','Monthly gross salary (SEK)','text'],
+ ['_h','For the official forms','heading'],['surname','Surname (family name)','text','Leave empty to use your last name'],['citizenship','Citizenship','text','e.g. Swedish'],['employedSince','Employed since','text','e.g. 2016'],['otherIncome','Other income (pension, etc.)','text']];
 const TRAV_F=[['name','Full name exactly as in passport'],['relation','Relationship to the host','select',['Father','Mother','Father-in-law','Mother-in-law','Brother','Sister','Other relative','Friend'].map(x=>[x,x])],['dob','Date of birth','date'],['nic','NIC number'],
  ['passport','Passport number'],['issued','Passport issued','date'],['expiry','Passport expires','date'],['phone','Phone'],['address','Home address in Sri Lanka','text'],
  ['status','Work status','select',[['retired','Retired / pensioner'],['employed','Employed'],['self','Self-employed'],['other','Other (supported by family)']]],['occupation','Employer, business or former employer'],['income','Monthly pension or income (LKR)'],
- ['ties','Ties to Sri Lanka (for the cover letter)','textarea','Home, family staying behind, responsibilities']];
+ ['ties','Ties to Sri Lanka (for the cover letter)','textarea','Home, family staying behind, responsibilities'],
+ ['_h','For the official forms','heading'],['surname','Surname (family name)','text','Leave empty to use the last name'],['prevSurname','Previous surname(s), if any'],['sex','Sex','select',[['','Choose'],['Male','Male'],['Female','Female']]],['placeOfBirth','Place of birth'],
+ ['marital','Civil status','select',[['','Choose'],['Single','Single'],['Married','Married'],['Separated','Separated'],['Divorced','Divorced'],['Widow(er)','Widow / widower']]],['spouse','Spouse name, if married','text','Taken from the other traveller if empty'],['email','Email'],['issuedBy','Passport issued by (country)','text','Sri Lanka'],
+ ['jobTitle','Job title, if working'],['employedSince','Employed since, if working','text','e.g. 2015'],['leave','Leave from work, if employed','select',[['Holiday','Holiday'],['Leave of absence','Leave of absence']]],
+ ['sweden5y','In Sweden during the last 5 years?','select',[['No','No'],['Yes','Yes']]],['swedenWhen','If yes, when'],['fingerprints','Fingerprints taken for a Schengen visa before?','select',[['No','No'],['Yes','Yes']]],['fpDate','If yes, date','date'],['prevVisa','Previous visa number, if known']];
 
-const field=(f,val,attrs)=>{const [k,lab,type='text',opt]=f;const wide=type==='textarea'||k==='address'||k==='purpose'||k==='ties'?' class="wide"':'';const id=attrs.replace(/\W/g,'')+k;
+const field=(f,val,attrs)=>{const [k,lab,type='text',opt]=f;if(type==='heading')return `<h3 class="fh">${esc(lab)}</h3>`;const wide=type==='textarea'||k==='address'||k==='purpose'||k==='ties'?' class="wide"':'';const id=attrs.replace(/\W/g,'')+k;
  let c;if(type==='select')c=`<select id="${id}" ${attrs} data-f="${k}">${opt.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
  else if(type==='textarea')c=`<textarea id="${id}" ${attrs} data-f="${k}" placeholder="${esc(opt||'')}">${esc(val)}</textarea>`;
  else c=`<input id="${id}" type="${type}" ${attrs} data-f="${k}" value="${esc(val)}" placeholder="${esc(type==='text'?opt||'':'')}">`;
@@ -284,7 +294,7 @@ const isMinor=t=>{const a=age(t.dob,TODAY);return a!==null&&a<18};
 const hostWord=t=>{const m=S.host.gender==='male';return {Father:m?'son':'daughter',Mother:m?'son':'daughter','Father-in-law':m?'son-in-law':'daughter-in-law','Mother-in-law':m?'son-in-law':'daughter-in-law',Brother:m?'brother':'sister',Sister:m?'brother':'sister','Other relative':'relative',Friend:'friend'}[t.relation]||'relative'};
 
 const hostItems=()=>{const n=S.travellers.length,rels=S.travellers.map(t=>t.relation),it=[];
- it.push(['h241011',`Invitation form 241011 – ${n} ${n>1?'forms, one per traveller':'form'}`,'Fill in on a computer, sign by hand. One per applicant.']);
+ it.push(['h241011',`Invitation form 241011 – ${n} ${n>1?'forms, one per traveller':'form'}`,'Download it pre-filled under Letters, check it, then sign by hand. One per applicant.']);
  it.push(['hpb','Personbevis "Inbjudan" from Skatteverket','Order by post first; must be no older than 3 months on the submission day. No stamp needed.']);
  it.push(['hid','Copy of your passport or Swedish ID card','A residence permit card alone does not count as ID.']);
  if(S.host.status!=='citizen')it.push(['hrp','Copy of your residence permit card, front and back','Needed because you are not a Swedish citizen.']);
@@ -295,7 +305,7 @@ const hostItems=()=>{const n=S.travellers.length,rels=S.travellers.map(t=>t.rela
  it.push(['hemp','Optional: employment certificate (anställningsintyg) and rental contract or deed','Strengthens the invitation.']);
  it.push(['hsend','Pack sent to Sri Lanka (scans by email, originals by courier)','Keep a scanned copy yourself.']);
  return it};
-const travItems=t=>{const it=[['pass','Current passport','Valid 3 months after the return date, issued within 10 years, 2 blank pages.'],['old','All previous passports','Whatever their condition; a note if one is lost.'],['photo','One photo, white background, 35–40 mm wide','Under 6 months old, no teeth showing, no tinted glasses.'],['form','Application form 119031, typed, printed back-to-back, signed','Use the editable PDF on the VFS site.'],['ins','Travel medical insurance, €30,000, whole trip, all Schengen countries','Credit-card insurance is not accepted.'],['fly','Return flight reservation','A reservation only; buy tickets after the visa.'],['bank','Bank statements for the last 3 months','Explain any large recent deposits.'],['bal','Bank balance confirmation letter','From the same bank, recent date.']];
+const travItems=t=>{const it=[['pass','Current passport','Valid 3 months after the return date, issued within 10 years, 2 blank pages.'],['old','All previous passports','Whatever their condition; a note if one is lost.'],['photo','One photo, white background, 35–40 mm wide','Under 6 months old, no teeth showing, no tinted glasses.'],['form','Application form 119031, typed, printed back-to-back, signed','Download it pre-filled under Letters, check every field, then sign.'],['ins','Travel medical insurance, €30,000, whole trip, all Schengen countries','Credit-card insurance is not accepted.'],['fly','Return flight reservation','A reservation only; buy tickets after the visa.'],['bank','Bank statements for the last 3 months','Explain any large recent deposits.'],['bal','Bank balance confirmation letter','From the same bank, recent date.']];
  if(t.status==='retired')it.push(['pen','Pension proof','3 months of bank statements showing the pension, or the pensioner book.']);
  if(t.status==='employed'){it.push(['pay','Payslips for the last 3 months','']);it.push(['con','Employment contract and EPF proof','']);it.push(['leave','Employer letter confirming approved leave','Paid or unpaid, with the travel dates.']);}
  if(t.status==='self'){it.push(['breg','Business registration','']);it.push(['bbank','Business bank statements for the last 3 months','']);}
@@ -309,7 +319,7 @@ const travItems=t=>{const it=[['pass','Current passport','Valid 3 months after t
 const allKeys=()=>[...hostItems().map(i=>'h:'+i[0]),...S.travellers.flatMap(t=>travItems(t).map(i=>'t:'+t.id+':'+i[0]))];
 const prog=keys=>{const d=keys.filter(k=>S.checks[k]).length;return [d,keys.length]};
 const progHtml=(d,n)=>`<div class="prog"><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><span>${d} of ${n} ready</span></div>`;
-const URL_={f241011:'https://assets.ctfassets.net/xxg4p8gt3sg6/5qdZit4VeQr6yGII56mxxE/f2f989a998bfb9b6e47ed2380642fd94/Invitation_%C3%A2___Before_application_for_Schengen_visa_-_241011.pdf',f119031:'https://assets.ctfassets.net/xxg4p8gt3sg6/1bgBfBR18DvGYHd9bhvFpE/de669d6afd5657f806bbbcce23209f86/sweden-visa-application-form-english.pdf',chk:'https://assets.ctfassets.net/xxg4p8gt3sg6/4t6pINDUK6VbiEThiQgoTJ/1388464ec236abd28beea855a18f7212/Visiting_Relatives_And_Friends_Visa.pdf',pb:'https://www.skatteverket.se/privat/folkbokforing/personbevis/personbevisen/invitationinbjudan.5.361dc8c15312eff6fd15ea3.html',book:'https://visa.vfsglobal.com/lka/en/swe/book-an-appointment',photo:'https://visa.vfsglobal.com/lka/en/swe/visa-type#visitingrelativesandfriendsvisa',invite:'https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/invite-family-friends-or-partners.html'};
+const URL_={f241011:'https://www.migrationsverket.se/download/18.2cd2e409193b84c506a3624e/1738228006294/241011_Inbjudan_en.pdf',f119031:'https://assets.ctfassets.net/xxg4p8gt3sg6/1bgBfBR18DvGYHd9bhvFpE/de669d6afd5657f806bbbcce23209f86/sweden-visa-application-form-english.pdf',chk:'https://assets.ctfassets.net/xxg4p8gt3sg6/4t6pINDUK6VbiEThiQgoTJ/1388464ec236abd28beea855a18f7212/Visiting_Relatives_And_Friends_Visa.pdf',pb:'https://www.skatteverket.se/privat/folkbokforing/personbevis/personbevisen/invitationinbjudan.5.361dc8c15312eff6fd15ea3.html',book:'https://visa.vfsglobal.com/lka/en/swe/book-an-appointment',photo:'https://visa.vfsglobal.com/lka/en/swe/visa-type#visitingrelativesandfriendsvisa',invite:'https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/invite-family-friends-or-partners.html'};
 const LINKS={h241011:[URL_.f241011,'Get form 241011'],hpb:[URL_.pb,'Order from Skatteverket'],hcov:['#letters','Open letter'],form:[URL_.f119031,'Get form 119031'],photo:[URL_.photo,'Photo rules'],chk:[URL_.chk,'Get Embassy checklist'],appt:[URL_.book,'Book at VFS'],cov:['#letters','Open letter'],hpack:['#checklist','See host list']};
 const FS={db:null,list:[],mem:false,ready:false};
 const size=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
@@ -413,6 +423,61 @@ const docIndex=t=>{const ti=Object.fromEntries(travItems(t).map(i=>[i[0],i])),pr
  let i=0;const rows=grp.map(([g,ids])=>{const its=ids.filter(id=>ti[id]);if(!its.length)return '';i++;return `<tr><td>${i}</td><td><b>${esc(g)}</b><br>${its.map(id=>`${box(pre+id)} ${esc(ti[id][1])}`).join('<br>')}</td></tr>`}).join('');
  return `<h3>Document index – ${v(t.name,'name')}, passport ${v(t.passport,'no.')}</h3><p>Order of documents in the file, following the Embassy of Sweden checklist.</p><table><thead><tr><th>#</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>`};
 const docs=()=>[['host','Host cover letter',docHost],...S.travellers.map((t,i)=>['app-'+t.id,'Cover letter – '+(t.name||'Traveller '+(i+1)),()=>docApp(t)]),['itin','Travel itinerary',docItin],...S.travellers.map((t,i)=>['idx-'+t.id,'Document index – '+(t.name||'Traveller '+(i+1)),()=>docIndex(t)])];
+const FORMS={f241011:{file:'forms/241011.pdf',title:'Invitation 241011'},f119031:{file:'forms/119031.pdf',title:'Application 119031'}};
+const pdfCache={};
+const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error('script'));document.head.appendChild(sc)});
+const pdfLib=async()=>{if(!window.PDFLib)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js');return window.PDFLib};
+const formBytes=async k=>{if(pdfCache[k])return pdfCache[k];for(const u of [FORMS[k].file,URL_[k]]){try{const r=await fetch(u);if(r.ok){const b=await r.arrayBuffer();if(b.byteLength>1000){pdfCache[k]=b;return b}}}catch(e){}}throw new Error('form-unavailable')};
+const pdfSafe=v=>String(v??'').normalize('NFC').replace(/[^\n\x20-\x7E\xA0-\xFF–—‘’“”•€]/g,'?');
+const fillPdf=async(k,map)=>{const P=await pdfLib(),doc=await P.PDFDocument.load((await formBytes(k)).slice(0)),form=doc.getForm(),miss=[];
+ for(const [n,v] of Object.entries(map.text)){if(!v)continue;try{form.getTextField(n).setText(pdfSafe(v))}catch(e){miss.push(n)}}
+ for(const [n,v] of Object.entries(map.check)){if(!v)continue;try{form.getCheckBox(n).check()}catch(e){miss.push(n)}}
+ for(const [n,v] of Object.entries(map.radio)){if(!v)continue;try{form.getRadioGroup(n).select(v)}catch(e){miss.push(n)}}
+ try{form.updateFieldAppearances(await doc.embedFont(P.StandardFonts.Helvetica))}catch(e){}
+ $('#official').dataset.issues=miss.join('|');return doc.save()};
+const nameParts=(full,sur)=>{const f=String(full||'').trim().replace(/\s+/g,' ');let su=String(sur||'').trim();if(!su){const p=f.split(' ');su=p.length>1?p.at(-1):f}const g=f.toLowerCase().endsWith(su.toLowerCase())?f.slice(0,f.length-su.length).trim():f;return {sur:su,given:g}};
+const dmy=x=>D(x)?`${x.slice(8,10)}-${x.slice(5,7)}-${x.slice(0,4)}`:'';
+const PAIR={Father:'Mother',Mother:'Father','Father-in-law':'Mother-in-law','Mother-in-law':'Father-in-law'};
+const spouseOf=t=>t.spouse||(S.travellers.find(o=>o.id!==t.id&&o.relation===PAIR[t.relation])||{}).name||'';
+const hostAddr=()=>[S.host.street,S.host.city].filter(Boolean).join(', ');
+const map241011=t=>{const h=S.host,hp=nameParts(h.name,h.surname),tp=nameParts(t.name,t.surname),others=S.travellers.filter(o=>o.id!==t.id),n=stayLen(),pay=S.trip.payer,rel=t.relation!=='Friend';
+ const hd=/^\d{8}/.test(h.pnr||'')?`${h.pnr.slice(0,4)}-${h.pnr.slice(4,6)}-${h.pnr.slice(6,8)}`:'',ha=hd?age(hd,TODAY):null,cit=h.citizenship||(h.status==='citizen'?'Swedish':''),sal=Number(String(h.salary||'').replace(/\D/g,''));
+ return {text:{'Surname of the person who lives in Sweden':hp.sur,'First name  of the person who lives in Sweden':hp.given,'Date of birth of the person who lives in Sweden':h.pnr,'Citizenship of the person who lives in Sweden':cit,'Address of the person who lives in Sweden':hostAddr(),'Daytime telephone number of the person who lives in Sweden':h.phone,'Email address of the person who lives in Sweden':h.email,
+  'Your profession or occupation':h.job,'Your employer':h.employer,'Other income pension maintenance etc':h.otherIncome,'Employed since - the person who lives in Sweden':h.employedSince,'Annual income':sal?`SEK ${(sal*12).toLocaleString('en-US')}`:'',
+  'Surname Family name of the applicant':tp.sur,'First names of the applicant':tp.given,'Previous surnames of the applicant':t.prevSurname,'Date of birth of the applicant':D(t.dob)?t.dob.replace(/-/g,''):'','Citizenship of the applicant':'Sri Lankan','Present place of residence of the applicant':t.address,'Country of the applicant':'Sri Lanka','Daytime telephone number of the applicant':t.phone,'Email address of the applicant':t.email,
+  'When and for how long will the applicant be visiting you in Sweden?':n?`${fmt(S.trip.arrive)} to ${fmt(S.trip.depart)} (${n} days)`:'',
+  'What is the purpose of the visit?':`${rel?'Family visit':'Visit'}: ${S.trip.purpose||''}`,
+  'Where will the applicant be living during the visit?':hostAddr()?`With me at my home: ${hostAddr()}`:'',
+  'If yes state names and dates of birth':others.map(o=>`${o.name}${D(o.dob)?', born '+fmt(o.dob):''}`).join('\n'),
+  'If yes state in what way':rel?`The applicant is my ${(t.relation||'').toLowerCase()}`:'',
+  'How long have you known one another':['Father','Mother','Brother','Sister'].includes(t.relation)?'All my life':'',
+  'State the name of the applicants husband or wife or partner':t.marital==='Married'?spouseOf(t):'',
+  'How does the applicant support him or herself in his or her home country':{retired:'Pension',employed:'Salary from employment',self:'Income from own business',other:'Supported by family'}[t.status],
+  'Profession or occupation':t.status==='retired'?'Retired':t.jobTitle,'Employer':t.status==='employed'||t.status==='self'?t.occupation:'','Employed since - the applicant':t.status==='employed'?t.employedSince:'',
+  'If yes state when the applicant was in Sweden':t.sweden5y==='Yes'?t.swedenWhen:'',
+  'If yes state name age citizenship and in what way he or she is related to these persons':rel&&h.name?[h.name,ha,cit,`my ${hostWord(t)}`].filter(x=>x!==null&&x!=='').join(', '):'',
+  'Where will he or she travel after visiting Sweden':'Return home to Sri Lanka','Has he or she permission to travel into that country':'Yes, Sri Lankan citizen'},
+ check:{'The applicant is paying for the upkeep during the visit':pay!=='host','Me, I am paying for the upkeep during the visit':pay!=='self'},
+ radio:{'Sex of the person who lives in Sweden':h.gender==='female'?'Female':'Male','Sex of the applicant':t.sex,'Are any other persons applying for visa at the same time as the applicant?':others.length?'Yes':'No','Are you related to the applicant?':rel?'Yes':'No',
+  'Marital status of the applicant':{Single:'Unmarried',Married:'Married',Divorced:'Divorced','Widow(er)':'Widowed'}[t.marital],'Type of leave from work':t.status==='employed'?(t.leave||'Holiday'):'',
+  'Has the applicant been in Sweden during the last five-year period?':t.sweden5y||'No','Does the applicant have relatives who live in Sweden?':rel?'Yes':'','Does the applicant have travel medical insurance for the journey and stay in Sweden?':S.checks['t:'+t.id+':ins']?'Yes':''}}};
+const map119031=t=>{const h=S.host,hp=nameParts(h.name,h.surname),tp=nameParts(t.name,t.surname),pay=S.trip.payer,fp=t.fingerprints==='Yes';
+ return {text:{'1 Surname':tp.sur,'2 Surname at birth':t.prevSurname,'3 First names':tp.given,'4 Date of birth':dmy(t.dob),'5 Place of birth':t.placeOfBirth,'6 Country of birth':'Sri Lanka','7 Current nationality':'Sri Lankan','11 National identity number':t.nic,
+  '13 Number of travel document':t.passport,'14 Date of issue':dmy(t.issued),'15 Valid until':dmy(t.expiry),'16 Issued by country':t.issuedBy||'Sri Lanka','19 Applicants home address and email address':[t.address,t.email].filter(Boolean).join('\n'),'19 Telephone no':t.phone,
+  '21 Current occupation':{retired:'Retired',employed:t.jobTitle||'Employed',self:t.jobTitle||'Self-employed',other:'Not employed'}[t.status],'22 Employer and employers address and telephone number':t.status==='employed'||t.status==='self'?t.occupation:'',
+  '24 Additional information on purpose of stay':h.name?`Visiting my ${hostWord(t)} ${h.name}${town()?' in '+town():''}, Sweden`:'','25 Member State of main destination':'Sweden','26 Member State of first entry':S.trip.firstEntry||'Sweden',
+  '27 Intended date of arrival of the first intended stay in the Schengen area':dmy(S.trip.arrive),'27 Intended date of departure from the Schengen area after the first intended stay':dmy(S.trip.depart),
+  '28 Date fingerprints previously were collected':fp?dmy(t.fpDate):'','28 Number of the visa, if known':fp?t.prevVisa:'',
+  '30 Surname and first name of the inviting persons':h.name?`${hp.sur}, ${hp.given}`:'','30 Address and email address of inviting persons':[hostAddr()?hostAddr()+', Sweden':'',h.email].filter(Boolean).join('\n'),'30 Telephone no. of inviting persons':h.phone},
+ check:{'23 Purpose(s) of the journey - Visiting family or friends':true,'32 Cost of travelling and living during the applicant’s stay is covered by the applicant himself or herself':pay!=='host','32 Cost of travelling and living during the applicant’s stay is covered by a sponsor':true,'32 Cost is covered by a sponsor referred to in field 31 or 32':true,
+  '32 Means of support by the applicant - Cash':pay!=='host','32 Means of support by the applicant - Prepaid transport':pay!=='host','32 Means of support by a sponsor - Accommodation provided':true,'32 Means of support by a sponsor - All expenses covered during the stay':pay==='host','32 Means of support by a sponsor - Prepaid transport':pay==='host'},
+ radio:{'8 Sex':t.sex,'9 Civil status':t.marital,'12 Type of travel document':'Ordinary passport','20 Residence in a country other than the country of current nationality':'No','27 Number of entries requested':S.trip.entries||'Single entry','28 Fingerprints collected previously for the purpose of applying for a Schengen visa':t.fingerprints||'No'}}};
+const MAPS={f241011:map241011,f119031:map119031};
+const gaps=t=>{const h=S.host,m=[];const need=[[t.name,'name'],[t.dob,'date of birth'],[t.sex,'sex'],[t.placeOfBirth,'place of birth'],[t.marital,'civil status'],[t.nic,'NIC'],[t.passport,'passport number'],[t.issued,'passport issue date'],[t.expiry,'passport expiry'],[t.address,'address'],[t.phone,'phone'],[t.email,'email'],[S.trip.arrive&&S.trip.depart,'travel dates'],[h.name,"host's name"],[h.pnr,"host's personal number"],[h.street,"host's address"],[h.phone,"host's phone"]];need.forEach(([v,l])=>{if(!v)m.push(l)});return m};
+const formName=(k,t)=>`Form ${k.slice(1)} - ${clean(t.name||'traveller')}.pdf`;
+const renderOfficial=()=>{const el=$('#official');el.innerHTML=`<h2>Official forms, pre-filled</h2><p class="lead" style="margin:0">Filled in from your details. The PDFs stay editable: check every field, correct anything in a PDF reader if needed, then print and sign by hand. Invitation 241011 is signed by the host; application 119031 by the traveller.</p>${S.travellers.map(t=>{const g=gaps(t);return `<div class="frow"><div><b>${esc(t.name||'Traveller')}</b><br><span class="n">${g.length?'Still empty: '+esc(g.join(', ')):'All key details filled in'}</span></div><div class="row">${Object.keys(FORMS).map(k=>`<button type="button" class="btn" data-fill="${k}" data-tid="${esc(t.id)}"${DL?'':' hidden'}>${esc(FORMS[k].title)} (PDF)</button>`).join('')}</div></div>`}).join('')}${DLknown&&!DL?'<p class="foot">Downloads aren\'t available in this view.</p>':''}`};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fill]');if(!b)return;const t=T(b.dataset.tid),k=b.dataset.fill;if(!t)return;const lab=b.textContent;b.disabled=true;b.textContent='Filling…';
+ try{await saveFile(formName(k,t),await fillPdf(k,MAPS[k](t)))}catch(err){toast(err.message==='form-unavailable'?"The official form couldn't be loaded here. Use the GitHub Pages site, or the checklist link.":'Could not fill the form')}b.disabled=false;b.textContent=lab});
 let cur='host';
 const renderLetters=()=>{const ds=docs();if(!ds.some(d=>d[0]===cur))cur='host';
  $('#doclist').innerHTML=ds.map(([id,l])=>`<button type="button" data-doc="${esc(id)}" aria-pressed="${id===cur}">${esc(l)}</button>`).join('');
@@ -421,7 +486,7 @@ const renderLetters=()=>{const ds=docs();if(!ds.some(d=>d[0]===cur))cur='host';
 let DL=null,DLknown=false;
 const renderPkg=()=>{const n=FS.list.length,sz=FS.list.reduce((a,f)=>a+f.size,0),[d,t]=prog(allKeys());
  $('#pkg').innerHTML=`<div class="row"><div><h2>Your document package</h2><p class="lead" style="margin:0">${n} file${n===1?'':'s'} uploaded (${size(sz)}), ${d} of ${t} items ready. Use <b>Get form</b> for official forms and <b>Upload scan</b> for each document. The ZIP puts every upload in Embassy order, one folder per person, plus all letters as Word files.</p></div><button type="button" class="btn pri" id="dlPkg"${DL?'':' hidden'}>Download complete package (.zip)</button></div>${FS.mem&&!GD.on?'<div class="al warn" style="margin-top:12px">This browser view can\'t store files, so uploads last only until you close the page. Download the package before leaving.</div>':''}${DLknown&&!DL?'<p class="foot">Downloads aren\'t available in this view. Open the app on claude.ai in a browser to download.</p>':''}`};
-const renderAll=()=>{renderHero();renderAlerts();renderChecks();renderPkg();renderPlan();renderLetters()};
+const renderAll=()=>{renderHero();renderAlerts();renderChecks();renderPkg();renderPlan();renderLetters();renderOfficial()};
 
 const VIEWS=['trip','travellers','checklist','letters','plan','data'];
 const show=()=>{const h=location.hash.slice(1),vw=VIEWS.includes(h)?h:'trip';document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==vw);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===vw))};
@@ -455,7 +520,7 @@ const buf=bl=>bl.arrayBuffer?bl.arrayBuffer():new Promise((res,rej)=>{const r=ne
 const buildPackage=async()=>{const Z=window.JSZip;if(!Z)throw new Error('nozip');const zip=new Z(),top=`Sweden visa package ${TODAY}`,root=zip.folder(top),lines=['Sweden visit visa - document package','Generated '+fmt(TODAY),'Embassy of Sweden, New Delhi - submit at VFS Global Sweden, Colombo',''];
  const addItems=async(folder,items,pre,label)=>{lines.push(label);for(const [i,[id,t]] of items.entries()){const fs=filesFor(pre+id),name=`${pad(i+1)} ${short(t)}`;lines.push(`  ${S.checks[pre+id]?'[x]':'[ ]'} ${name}${fs.length?` (${fs.length} file${fs.length>1?'s':''})`:' (no upload)'}`);if(!fs.length)continue;const f=folder.folder(name),used=new Set();for(const x of fs){const base=clean(x.name)||'scan';let nm=base,k=2;while(used.has(nm))nm=`${k++} ${base}`;used.add(nm);f.file(nm,await buf(x.blob||await (await gfetch(`${DAPI}/${x.driveId}?alt=media`)).blob()))}}lines.push('')};
  const hn=clean(S.host.name||'Host'),h=root.folder(`1 Host - ${hn}`);await addItems(h,hostItems(),'h:','HOST IN SWEDEN - '+hn);h.file('Host cover letter.docx',await docx(docHost()));
- for(const [i,t] of S.travellers.entries()){const nm=clean(t.name||'Traveller '+(i+1)),f=root.folder(`${i+2} ${nm}`),it=travItems(t).slice().sort((a,b)=>oi(a[0])-oi(b[0]));await addItems(f,it,'t:'+t.id+':',nm.toUpperCase());f.file(`Cover letter - ${nm}.docx`,await docx(docApp(t)));f.file(`Document index - ${nm}.docx`,await docx(docIndex(t)));f.file('Travel itinerary.docx',await docx(docItin()))}
+ for(const [i,t] of S.travellers.entries()){const nm=clean(t.name||'Traveller '+(i+1)),f=root.folder(`${i+2} ${nm}`),it=travItems(t).slice().sort((a,b)=>oi(a[0])-oi(b[0]));await addItems(f,it,'t:'+t.id+':',nm.toUpperCase());f.file(`Cover letter - ${nm}.docx`,await docx(docApp(t)));f.file(`Document index - ${nm}.docx`,await docx(docIndex(t)));f.file('Travel itinerary.docx',await docx(docItin()));for(const k of Object.keys(FORMS)){try{const b=await fillPdf(k,MAPS[k](t));(k==='f241011'?h:f).file(formName(k,t).replace('.pdf',' (pre-filled).pdf'),b);lines.push(`  + ${formName(k,t).replace('.pdf',' (pre-filled).pdf')}`)}catch(e){lines.push(`  ! ${FORMS[k].title} could not be pre-filled here`)}}}
  lines.push('Print the host documents once for each traveller: every applicant needs a full set.','Bring originals plus one A4 copy of each, unstapled, to the VFS appointment.');root.file('README.txt',lines.join('\r\n'));
  return zip.generateAsync({type:Z.support.blob?'blob':'uint8array'})};
 document.addEventListener('click',async e=>{const del=e.target.closest('[data-del]');if(del){await delFile(del.dataset.del);renderChecks();renderPkg();toast('File removed');return}
@@ -470,7 +535,7 @@ $('#wipeYes').addEventListener('click',async()=>{if(GD.on)await driveSignOut();a
 renderForms();renderAll();show();
 (async()=>{try{if(!window.indexedDB)throw 0;FS.db=await idbOpen();FS.list=(await idb('readonly',st=>st.getAll()))||[]}catch(e){FS.db=null;FS.mem=true}FS.ready=true;renderHero();renderChecks();renderPkg()})();
 const nativeDL={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return {status:'saved'}}};
-const dlp=window.claude?.use?window.claude.use('downloads'):Promise.resolve(nativeDL);Promise.resolve(dlp).then(d=>{DLknown=true;if(d){DL=d;['#dlDoc','#exp'].forEach(s=>$(s).hidden=false)}renderPkg()}).catch(()=>{DLknown=true;renderPkg()});
+const dlp=window.claude?.use?window.claude.use('downloads'):Promise.resolve(nativeDL);Promise.resolve(dlp).then(d=>{DLknown=true;if(d){DL=d;['#dlDoc','#exp'].forEach(s=>$(s).hidden=false)}renderPkg();renderOfficial()}).catch(()=>{DLknown=true;renderPkg();renderOfficial()});
 initGoogle();
 $('#ver').textContent=CFG.version&&CFG.version!=='dev'?`Sweden Visa Helper v${CFG.version}`:'Sweden Visa Helper (development build)';
 }
