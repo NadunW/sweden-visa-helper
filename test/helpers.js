@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const JSZip = require('jszip');
+const PDFLib = require('pdf-lib');
+const FIELDS = require('./form-fields');
 
 // Test-only shim: jsdom's ArrayBuffers come from another JS realm, which Node's JSZip
 // doesn't recognise. Browsers load JSZip in the page itself, so they don't need this.
@@ -17,6 +19,42 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'u
 const wait = (ms = 250) => new Promise(r => setTimeout(r, ms));
 const bytes = async data => (data && typeof data.arrayBuffer === 'function' ? Buffer.from(await data.arrayBuffer()) : data);
 
+// Official PDFs: the real downloaded forms when present (CI runs scripts/fetch-forms.sh),
+// otherwise stand-ins with the same field names and types.
+const formsDir = path.join(__dirname, '..', 'app', 'forms');
+const realForms = ['241011', '119031'].every(n => fs.existsSync(path.join(formsDir, n + '.pdf')));
+async function buildStandIn(fields) {
+  const doc = await PDFLib.PDFDocument.create();
+  const pages = [doc.addPage(), doc.addPage(), doc.addPage()];
+  const form = doc.getForm();
+  fields.forEach(([type, name, options], i) => {
+    const page = pages[Math.floor(i / 30)], y = 780 - (i % 30) * 25;
+    if (type === 'T') { const f = form.createTextField(name); f.enableMultiline(); f.addToPage(page, { x: 40, y, width: 300, height: 18 }); }
+    if (type === 'C') form.createCheckBox(name).addToPage(page, { x: 40, y, width: 12, height: 12 });
+    if (type === 'R') { const g = form.createRadioGroup(name); options.forEach((o, j) => g.addOptionToPage(o, page, { x: 40 + j * 20, y, width: 12, height: 12 })); }
+  });
+  return doc.save();
+}
+const formCache = {};
+async function formFile(n) {
+  if (!formCache[n]) {
+    formCache[n] = realForms ? fs.readFileSync(path.join(formsDir, n + '.pdf')) : Buffer.from(await buildStandIn(FIELDS['f' + n]));
+  }
+  return formCache[n];
+}
+// fetch() for the page: serves forms/*.pdf, everything else goes to win.__fetch (e.g. a fake Drive) or 404
+function pageFetch(win) {
+  return async (url, opt) => {
+    const m = String(url).match(/(?:^|\/)forms\/(\d+)\.pdf$/);
+    if (m) {
+      const b = await formFile(m[1]);
+      return { ok: true, status: 200, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) };
+    }
+    if (win.__fetch) return win.__fetch(url, opt);
+    return { ok: false, status: 404 };
+  };
+}
+
 function makeDom(setup) {
   const errors = [];
   const dom = new JSDOM(html, {
@@ -24,6 +62,8 @@ function makeDom(setup) {
     url: 'https://example.test/',
     beforeParse(win) {
       win.JSZip = JSZip;
+      win.PDFLib = PDFLib;
+      win.fetch = pageFetch(win);
       win.addEventListener('error', e => errors.push(e.message));
       if (setup) setup(win);
     }
@@ -40,4 +80,4 @@ const readBlob = (w, b) => new Promise((res, rej) => {
   const r = new w.FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsText(b);
 });
 
-module.exports = { JSZip, makeDom, wait, bytes, readBlob };
+module.exports = { JSZip, PDFLib, makeDom, wait, bytes, readBlob, realForms };

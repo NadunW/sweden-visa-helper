@@ -51,7 +51,7 @@ function googleSetup(win, drive) {
   } } };
   win.URL.createObjectURL = () => 'blob:test';
   win.URL.revokeObjectURL = () => {};
-  win.fetch = (...a) => drive.current.fetch(...a);
+  win.__fetch = (...a) => drive.current.fetch(...a);
 }
 
 test('Google sign-in syncs details and moves uploads into the Drive folder', async () => {

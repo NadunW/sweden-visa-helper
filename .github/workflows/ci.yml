@@ -24,9 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Download official forms
+        run: npm run fetch-forms
       - name: Validate HTML
         run: npm run lint
-      - name: Run tests
+      - name: Run tests (with the real forms when downloaded)
         run: npm test
 
   version:
@@ -68,7 +70,7 @@ jobs:
             echo "::warning::Tag v$VERSION already exists; skipping release (deploy still runs)."
             exit 0
           fi
-          (cd app && zip -qr "../sweden-visa-helper-v$VERSION.zip" . -x config.js)
+          (cd app && zip -qr "../sweden-visa-helper-v$VERSION.zip" . -x config.js -x "forms/*")
           gh release create "v$VERSION" "sweden-visa-helper-v$VERSION.zip" \
             --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
 
@@ -92,6 +94,8 @@ jobs:
           jq -n --arg id "$GOOGLE_CLIENT_ID" --arg v "$VERSION" '{googleClientId:$id, version:$v}' \
             | sed '1s/^/window.APP_CONFIG = /; $s/$/;/' > app/config.js
           cat app/config.js
+      - name: Download official forms
+        run: bash scripts/fetch-forms.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
