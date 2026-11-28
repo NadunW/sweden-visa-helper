@@ -125,6 +125,11 @@ table.fees{border-collapse:collapse;width:100%}
 .toast.show{opacity:1}
 .foot{color:var(--quiet);font-size:14px}
 .foot a{color:var(--blue2)}
+main{scroll-margin-top:72px}
+.stepnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.stepnav .btn{min-width:min(100%,180px)}
+.stepnav .btn.pri{margin-left:auto}
+@media(max-width:600px){.stepnav{flex-direction:column-reverse;align-items:stretch}.stepnav .btn,.stepnav .btn.pri{width:100%;margin-left:0}}
 [hidden]{display:none!important}
 @media(max-width:760px){.docs{grid-template-columns:minmax(0,1fr)}.doclist{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media(max-width:600px){.count{text-align:left}.ms{width:84px;font-size:12px}.ms .lab{font-size:12px}.track{height:124px}}
@@ -173,7 +178,7 @@ table.fees{border-collapse:collapse;width:100%}
 
   <section data-view="travellers">
     <div id="travList"></div>
-    <button type="button" class="btn pri" id="addT">Add another traveller</button>
+    <button type="button" class="btn" id="addT">Add another traveller</button>
   </section>
 
   <section data-view="checklist">
@@ -223,6 +228,7 @@ table.fees{border-collapse:collapse;width:100%}
       <p>Rules checked 27 November 2026. This helper organises your documents; it does not guarantee a visa. The Embassy may ask for more.</p>
     </div>
   </section>
+  <div class="stepnav" id="stepnav"></div>
 </main>
 <footer class="wrap foot" id="ver" style="padding-bottom:28px"></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -489,9 +495,13 @@ const renderPkg=()=>{const n=FS.list.length,sz=FS.list.reduce((a,f)=>a+f.size,0)
 const renderAll=()=>{renderHero();renderAlerts();renderChecks();renderPkg();renderPlan();renderLetters();renderOfficial()};
 
 const VIEWS=['trip','travellers','checklist','letters','plan','data'];
-const show=()=>{const h=location.hash.slice(1),vw=VIEWS.includes(h)?h:'trip';document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==vw);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===vw))};
+const tabName=v=>{const b=document.querySelector(`#tabs button[data-v="${v}"]`);return b?b.textContent.replace(/^\d+\.\s*/,''):v};
+const renderStepNav=vw=>{const i=VIEWS.indexOf(vw),p=VIEWS[i-1],n=VIEWS[i+1];
+ $('#stepnav').innerHTML=(p?`<button type="button" class="btn" data-go="${p}">← Back: ${esc(tabName(p))}</button>`:'')+(n?`<button type="button" class="btn pri" data-go="${n}">Next: ${esc(tabName(n))} →</button>`:'')};
+const show=()=>{const h=location.hash.slice(1),vw=VIEWS.includes(h)?h:'trip';document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==vw);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===vw));renderStepNav(vw)};
 window.addEventListener('hashchange',show);
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;show()}});
+$('#stepnav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash=b.dataset.go;show();const m=$('main');if(m.getBoundingClientRect&&m.getBoundingClientRect().top<0)m.scrollIntoView?.({block:'start'});document.querySelector(`#tabs button[data-v="${b.dataset.go}"]`)?.focus({preventScroll:true})});
 
 const toastEl=$('#toast');let tt;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2600)};
 let timer;const changed=()=>{S.sample=false;$('#sampleBar').hidden=true;save();clearTimeout(timer);timer=setTimeout(renderAll,150)};
