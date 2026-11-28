@@ -39,6 +39,9 @@ async function buildStandIn(fields) {
     if (type === 'C') form.createCheckBox(name).addToPage(page, { x: 40, y, width: 12, height: 12 });
     if (type === 'R') { const g = form.createRadioGroup(name); options.forEach((o, j) => g.addOptionToPage(o, page, { x: 40 + j * 20, y, width: 12, height: 12 })); }
   });
+  // Like the real forms: Adobe 'extended features' usage rights and append-only signature flags
+  doc.catalog.set(PDFLib.PDFName.of('Perms'), doc.context.obj({ UR3: doc.context.obj({ Type: 'Sig', Filter: 'Adobe.PPKLite', SubFilter: 'adbe.pkcs7.detached' }) }));
+  form.acroForm.dict.set(PDFLib.PDFName.of('SigFlags'), PDFLib.PDFNumber.of(2));
   return doc.save();
 }
 const formCache = {};
