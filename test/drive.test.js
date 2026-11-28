@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { makeDom, wait, readBlob } = require('./helpers');
+const { makeDom, wait, until, readBlob } = require('./helpers');
 
 // A small in-memory stand-in for the Google Drive v3 REST API.
 function fakeDrive(w, seed = []) {
@@ -100,8 +100,9 @@ test('Google sign-in syncs details and moves uploads into the Drive folder', asy
   // The ZIP package pulls file contents from Drive
   const saved = [];
   w.HTMLAnchorElement.prototype.click = function () { saved.push(this.download); };
+  const before = saved.length;
   d.querySelector('#dlPkg').click();
-  await wait(800);
+  await until(() => saved.length > before && !d.querySelector('#dlPkg').disabled);
   assert.match(saved.at(-1), /^Sweden-visa-package-.*\.zip$/);
 
   // Removing an upload moves the Drive file to the trash
@@ -155,6 +156,6 @@ test('outside Claude, downloads use the browser directly and Google stays hidden
   assert.equal(d.querySelector('#gbar').hidden, true);
   assert.equal(d.querySelector('#dlPkg').hidden, false);
   d.querySelector('#dlPkg').click();
-  await wait(600);
+  await until(() => saved.length > 0 && !d.querySelector('#dlPkg').disabled);
   assert.match(saved.at(-1), /\.zip$/);
 });

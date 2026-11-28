@@ -1,6 +1,6 @@
 const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
-const { JSZip, PDFLib, makeDom, wait, bytes, realForms } = require('./helpers');
+const { JSZip, PDFLib, makeDom, wait, until, bytes, realForms } = require('./helpers');
 
 let w, d, errors;
 const saved = [];
@@ -85,8 +85,9 @@ test('names that the standard PDF font cannot show do not break filling', async 
 });
 
 test('the ZIP package includes the pre-filled forms', async () => {
+  const before = saved.length;
   d.querySelector('#dlPkg').click();
-  await wait(1500);
+  await until(() => saved.length > before && !d.querySelector('#dlPkg').disabled);
   const req = saved.at(-1);
   assert.match(req.filename, /\.zip$/);
   const names = Object.keys((await JSZip.loadAsync(await bytes(req.data))).files);

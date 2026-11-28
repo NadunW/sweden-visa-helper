@@ -17,6 +17,8 @@ JSZip.prototype.file = function (name, data, opts) {
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
 const wait = (ms = 250) => new Promise(r => setTimeout(r, ms));
+// Wait until fn() is truthy (polls every 50 ms, up to 15 s)
+const until = async (fn, ms = 15000) => { const end = Date.now() + ms; while (!fn()) { if (Date.now() > end) throw new Error('timed out waiting'); await wait(50); } };
 const bytes = async data => (data && typeof data.arrayBuffer === 'function' ? Buffer.from(await data.arrayBuffer()) : data);
 
 // Official PDFs: the real downloaded forms when present (CI runs scripts/fetch-forms.sh),
@@ -80,4 +82,4 @@ const readBlob = (w, b) => new Promise((res, rej) => {
   const r = new w.FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsText(b);
 });
 
-module.exports = { JSZip, PDFLib, makeDom, wait, bytes, readBlob, realForms };
+module.exports = { JSZip, PDFLib, makeDom, wait, until, bytes, readBlob, realForms };

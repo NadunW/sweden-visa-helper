@@ -1,6 +1,6 @@
 const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
-const { JSZip, makeDom } = require('./helpers');
+const { JSZip, makeDom, until } = require('./helpers');
 let w, d, errors;
 const saved = [];
 
@@ -77,8 +77,9 @@ test('downloads a Word (.docx) letter', async () => {
 });
 
 test('downloads the complete package as one ZIP in Embassy order', async () => {
+  const before = saved.length;
   d.querySelector('#dlPkg').click();
-  await wait(800);
+  await until(() => saved.length > before && !d.querySelector('#dlPkg').disabled);
   const req = saved.at(-1);
   assert.match(req.filename, /^Sweden-visa-package-.*\.zip$/);
   const z = await JSZip.loadAsync(await bytes(req.data));
