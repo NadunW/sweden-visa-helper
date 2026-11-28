@@ -62,6 +62,11 @@ test('fills Schengen application form 119031 for Kamala', async () => {
   assert.equal(txt('3 First names'), 'Kamala');
   assert.equal(txt('4 Date of birth'), '20-11-1959');
   assert.equal(txt('5 Place of birth'), 'Matale');
+  // Field 19 'Telephone no' is stored upside down in the official PDF: it must be straightened so the number shows
+  assert.equal(txt('19 Telephone no'), '+94 77 765 4321');
+  const box = form.getTextField('19 Telephone no').acroField.getWidgets()[0].getRectangle();
+  assert.ok(box.height > 0 && box.width > 0, 'phone box is the right way up');
+  assert.match(txt('19 Applicants home address and email address'), /^No\. 24, Temple Road, Kandy/);
   assert.equal(txt('13 Number of travel document'), 'N7654321');
   assert.equal(txt('15 Valid until'), '04-08-2031');
   assert.equal(txt('25 Member State of main destination'), 'Sweden');

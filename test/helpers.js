@@ -31,7 +31,11 @@ async function buildStandIn(fields) {
   const form = doc.getForm();
   fields.forEach(([type, name, options], i) => {
     const page = pages[Math.floor(i / 30)], y = 780 - (i % 30) * 25;
-    if (type === 'T') { const f = form.createTextField(name); f.enableMultiline(); f.addToPage(page, { x: 40, y, width: 300, height: 18 }); }
+    if (type === 'T') {
+      const f = form.createTextField(name); f.enableMultiline(); f.addToPage(page, { x: 40, y, width: 300, height: 18 });
+      // Like the real 119031: field 19 'Telephone no' has its box stored upside down
+      if (name === '19 Telephone no') f.acroField.getWidgets()[0].dict.set(PDFLib.PDFName.of('Rect'), doc.context.obj([40, y + 18, 340, y]));
+    }
     if (type === 'C') form.createCheckBox(name).addToPage(page, { x: 40, y, width: 12, height: 12 });
     if (type === 'R') { const g = form.createRadioGroup(name); options.forEach((o, j) => g.addOptionToPage(o, page, { x: 40 + j * 20, y, width: 12, height: 12 })); }
   });
