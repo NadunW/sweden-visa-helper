@@ -110,6 +110,28 @@ npm run lint   # html-validate
 npm test       # jsdom tests with node:test (includes a simulated Google Drive)
 ```
 
+### Code layout
+
+There is no build step: GitHub Pages serves `app/` as it is. The JavaScript files are plain scripts (not ES modules) that share one global scope, so each file can use what the files before it declare. They load in this order at the end of `index.html`:
+
+| File | What it holds |
+| --- | --- |
+| `app/styles.css` | All styles |
+| `app/config.js` | Google client ID and version, written by the deploy |
+| `js/util.js` | Shared helpers: escaping, dates, number formatting, toast, copy, download |
+| `js/data.js` | Official links, fees, the sample family, form field definitions, the saved `state` |
+| `js/checklists.js` | Host and traveller checklist items, check keys, progress |
+| `js/uploads.js` | Scans stored in the browser (IndexedDB) |
+| `js/drive.js` | Google sign-in and Drive sync |
+| `js/letters.js` | Cover letters, itinerary and document index (HTML) |
+| `js/docx.js` | Letter HTML → Word `.docx` |
+| `js/pdf-forms.js` | Pre-filling forms 241011 and 119031 |
+| `js/package.js` | The complete ZIP package |
+| `js/render.js` | Drawing each section from `state` |
+| `js/main.js` | Event handlers and start-up |
+
+Functions in earlier files may call functions in later ones at run time (for example, `saveState()` queues a Drive save), but code that runs while a file loads must only use earlier files. The tests inline these scripts into the page, so a new file only needs a `<script src="js/…">` tag in `index.html`.
+
 ## Versioning and releases
 
 The app uses semantic versions (`X.Y.Z`) from `package.json`, shown in the app's footer.
