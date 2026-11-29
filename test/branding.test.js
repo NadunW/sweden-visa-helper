@@ -21,8 +21,8 @@ test('home page names the app and links to privacy policy and terms', () => {
 });
 
 test('privacy policy covers the Google scopes the app requests', () => {
-  const index = fs.readFileSync(path.join(app, 'index.html'), 'utf8');
-  const scopes = index.match(/scope:'([^']+)'/)[1].split(' ');
+  const drive = fs.readFileSync(path.join(app, 'js', 'drive.js'), 'utf8');
+  const scopes = drive.match(/GOOGLE_SCOPES = '([^']+)'/)[1].split(' ');
   const text = page('privacy.html').body.textContent;
   for (const s of scopes) assert.ok(text.includes(s.replace('https://www.googleapis.com/auth/', '')), `mentions ${s}`);
   assert.match(text, /Limited Use/);

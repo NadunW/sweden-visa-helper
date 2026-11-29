@@ -1,16 +1,14 @@
 const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
-const { JSZip, PDFLib, makeDom, wait, until, bytes, realForms } = require('./helpers');
+const { JSZip, PDFLib, makeDom, wait, until, bytes, realForms, captureDownloads } = require('./helpers');
 
 let w, d, errors;
-const saved = [];
+let saved;
 const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
 
 before(async () => {
   ({ w, d, errors } = makeDom(win => {
-    win.claude = { use: async name => name === 'downloads'
-      ? { save: async req => { saved.push(req); return { status: 'saved' }; } }
-      : null };
+    saved = captureDownloads(win);
   }));
   await wait();
 });

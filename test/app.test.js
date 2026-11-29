@@ -1,20 +1,16 @@
 const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
-const { JSZip, makeDom, until } = require('./helpers');
+const { JSZip, makeDom, until, bytes, captureDownloads } = require('./helpers');
 let w, d, errors;
-const saved = [];
+let saved;
 
 const wait = (ms = 250) => new Promise(r => setTimeout(r, ms));
 const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
-const bytes = async data => (data && typeof data.arrayBuffer === 'function' ? Buffer.from(await data.arrayBuffer()) : data);
 const text = sel => d.querySelector(sel).textContent.replace(/\s+/g, ' ');
 
 before(async () => {
   ({ w, d, errors } = makeDom(win => {
-    // Stand-in for the artifact runtime's downloads capability
-    win.claude = { use: async name => name === 'downloads'
-      ? { save: async req => { saved.push(req); return { status: 'saved' }; } }
-      : null };
+    saved = captureDownloads(win);
   }));
   await wait();
 });
