@@ -17,6 +17,7 @@ Since 1 June 2026, applications from Sri Lanka are submitted at **VFS Global Swe
 - **Complete package:** one ZIP with every upload in Embassy order, one folder per person, all letters as Word (.docx), and a README index of what's missing
 - **Pre-filled official forms:** invitation form **241011** (one per traveller, signed by the host) and the Schengen application form **119031**, filled in the browser with [pdf-lib](https://pdf-lib.js.org/) from the entered details; the PDFs stay editable
 - **Letters:** host invitation cover letter, applicant cover letters, travel itinerary and document index, with Copy and Download as Word (.docx)
+- **Money to show:** the header and the bank-statement checklist item show how much the host (or the travellers, if they pay) should have: SEK 700 per traveller for each day of the stay, worked out from the trip dates (Migrationsverket's amount since 15 April 2026)
 - **Checks:** warns about stays over 90 days, passports expiring too soon or older than 10 years, and late applications
 
 ## Pre-filled official forms
@@ -162,6 +163,7 @@ No approving review is required, so a single maintainer can merge their own PRs.
 - [VFS Global – Sweden in Sri Lanka](https://visa.vfsglobal.com/lka/en/swe)
 - [Embassy of Sweden – Visiting Family/Friends checklist (PDF)](https://assets.ctfassets.net/xxg4p8gt3sg6/4t6pINDUK6VbiEThiQgoTJ/1388464ec236abd28beea855a18f7212/Visiting_Relatives_And_Friends_Visa.pdf)
 - [Migrationsverket – Visiting Sweden for up to 90 days](https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa/flikar/important-to-know.html)
+- [Migrationsverket – Visiting Sweden for up to 90 days (SEK 700 a day)](https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa.html) and [SFS 2026:92](https://xn--svenskfrfattningssamling-roc.se/sites/default/files/sfs/2026-02/SFS2026-92.pdf) (checked 29 Nov 2026)
 - [Migrationsverket – Invite family, friends or partners](https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/invite-family-friends-or-partners.html)
 - [Skatteverket – Personbevis "Inbjudan"](https://www.skatteverket.se/privat/folkbokforing/personbevis/personbevisen/invitationinbjudan.5.361dc8c15312eff6fd15ea3.html)
 - [Google – Choose Drive API scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)

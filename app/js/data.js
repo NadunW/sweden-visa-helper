@@ -7,6 +7,13 @@ const STORAGE_KEY = 'sweden-visa-helper-v1';
 /** Fees at VFS Colombo in LKR, as listed on 27 Nov 2026 (visa fee: adult 12+, child 6–11, under 6 free). */
 const FEES = { adult: 34532, child: 17266, vfs: 24440 };
 
+/**
+ * Money each visitor must have for every day in Sweden (SEK), on top of the return journey.
+ * Migrationsverket's reference amount, SEK 700 since 15 April 2026 (SFS 2026:92; was SEK 450).
+ * The host may cover it, and then shows it with their own payslips and bank statements.
+ */
+const DAILY_FUNDS_SEK = 700;
+
 const OFFICIAL_URLS = {
   f241011: 'https://www.migrationsverket.se/download/18.2cd2e409193b84c506a3624e/1738228006294/241011_Inbjudan_en.pdf',
   f119031: 'https://assets.ctfassets.net/xxg4p8gt3sg6/1bgBfBR18DvGYHd9bhvFpE/de669d6afd5657f806bbbcce23209f86/sweden-visa-application-form-english.pdf',
@@ -199,6 +206,20 @@ const hostWord = t => {
 
 /** Length of the stay in days, counting both the arrival and departure day. */
 const stayLength = () => (isDate(state.trip.arrive) && isDate(state.trip.depart) ? daysBetween(state.trip.arrive, state.trip.depart) + 1 : null);
+
+/**
+ * Money to show for the visit: SEK 700 per traveller per day of the stay, or null without dates.
+ * `byHost` says whose bank statements should show it, from "Who pays".
+ */
+const requiredFunds = () => {
+  const days = stayLength();
+  if (!days || days < 1) return null;
+  const n = state.travellers.length, perPerson = days * DAILY_FUNDS_SEK;
+  return { days, n, perPerson, total: perPerson * n, byHost: state.trip.payer !== 'self' };
+};
+
+/** "SEK 700 a day × 75 days × 2 travellers" */
+const fundsSum = (f, people = f.n) => `SEK ${DAILY_FUNDS_SEK} a day × ${plural(f.days, 'day')}${people > 1 ? ' × ' + plural(people, 'traveller') : ''}`;
 
 /** "Uppsala" from "753 20 Uppsala" */
 const hostTown = () => (state.host.city || '').replace(/^\s*\d[\d\s]*/, '').trim();
