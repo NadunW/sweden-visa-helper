@@ -62,6 +62,29 @@ GitHub Pages is free for public repositories. A private repository needs GitHub 
 
 While the app is in Testing mode, only the test users you added can sign in, and Google shows an "app isn't verified" screen they can continue past.
 
+#### Publishing to everyone (brand verification)
+
+All three scopes are non-sensitive, so only brand verification is needed (typically 2–3 business days). Enter these on the **Branding** page:
+
+| Field | Value |
+| --- | --- |
+| App name | `Sweden Visa Helper` (matches the home page title) |
+| User support email | your Google account's email |
+| App logo | `app/logo.png` (120×120 PNG; source `app/logo.svg`) |
+| Application home page | `https://nadunw.github.io/sweden-visa-helper/` |
+| Privacy policy | `https://nadunw.github.io/sweden-visa-helper/privacy.html` |
+| Terms of service | `https://nadunw.github.io/sweden-visa-helper/terms.html` |
+| Authorized domain | `nadunw.github.io` |
+| Developer contact | your email |
+
+Then:
+
+1. Verify `nadunw.github.io` in [Google Search Console](https://search.google.com/search-console) with a Google account that is Owner or Editor on the Cloud project. Use a **URL prefix** property for `https://nadunw.github.io/` with the **HTML file** method; the file has to be served at the domain root, so put it in a `NadunW.github.io` user-site repository.
+2. **Audience → Publish app** (Testing → In production).
+3. **Branding → Verify branding**, and answer any follow-up email from Google.
+
+If you change the scopes, update `app/privacy.html` too; `test/branding.test.js` checks that every requested scope is described there.
+
 ### 3. Give the Client ID to the deploy
 
 Repository **Settings → Secrets and variables → Actions → Variables → New repository variable**:

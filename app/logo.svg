@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Sweden Visa Helper</title>
+  <rect width="120" height="120" rx="26" fill="#005293"/>
+  <path d="M34 30h30l6 -6h16a4 4 0 0 1 4 4v8H34z" fill="#fecc02"/>
+  <rect x="30" y="34" width="60" height="62" rx="6" fill="#ffffff"/>
+  <rect x="40" y="46" width="28" height="5" rx="2.5" fill="#c9d8e8"/>
+  <rect x="40" y="56" width="40" height="5" rx="2.5" fill="#c9d8e8"/>
+  <path d="M46 76l9 9 19 -19" fill="none" stroke="#005293" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
