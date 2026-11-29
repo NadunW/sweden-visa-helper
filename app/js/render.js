@@ -35,7 +35,7 @@ const renderForms = () => {
   $('#sampleBar').hidden = !state.sample;
 };
 
-// ---- Header: countdown, timeline track, documents meter -------------------------------------
+// ---- Header: money to show, countdown, timeline track, documents meter -------------------------------------
 
 /** The recommended submission day: six weeks before arrival. */
 const submitBy = arrive => addDays(arrive, -42);
@@ -47,6 +47,10 @@ const renderHero = () => {
   $('#count').innerHTML = !hasDate ? '<b>–</b><span>add your travel dates</span>'
     : left >= 0 ? `<b>${left}</b><span>days until arrival on ${esc(formatDate(arrive))}</span>`
       : '<b>–</b><span>arrival date has passed</span>';
+
+  const f = requiredFunds();
+  $('#funds').innerHTML = !f ? '<b>SEK –</b><span>money to show: add your travel dates</span>'
+    : `<b>${esc(formatSek(f.total))}</b><span>money ${f.byHost ? 'the host' : 'the travellers'} should show: ${esc(fundsSum(f))}</span>`;
 
   const [done, total] = progress(allCheckKeys());
   const n = state.travellers.length;

@@ -67,6 +67,7 @@ const TODAY = (() => {
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const formatLkr = n => 'LKR ' + n.toLocaleString('en-US');
+const formatSek = n => 'SEK ' + n.toLocaleString('en-US');
 const formatBytes = b => (b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB');
 /** Adds thousands separators to plain numbers ("85000" → "85,000"); leaves anything else as typed. */
 const formatAmount = x => (/^\d{4,}$/.test(String(x || '').trim()) ? Number(x).toLocaleString('en-US') : x);

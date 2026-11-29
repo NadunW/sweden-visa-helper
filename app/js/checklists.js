@@ -8,6 +8,14 @@
 const item = (id, title, note = '') => ({ id, title, note });
 
 const HOST_PREFIX = 'h:';
+
+/** The bank-statement note: how much money they should show for this stay. */
+const fundsNote = perTraveller => {
+  const f = requiredFunds();
+  if (!f) return 'Add the travel dates under Trip & host to see how much money they should show.';
+  const people = perTraveller ? 1 : f.n;
+  return `Should show at least ${formatSek(perTraveller ? f.perPerson : f.total)} (${fundsSum(f, people)}), plus money for the return flights.`;
+};
 const travellerPrefix = t => `t:${t.id}:`;
 
 const hostItems = () => {
@@ -23,7 +31,7 @@ const hostItems = () => {
   }
   if (state.trip.payer !== 'self') {
     items.push(item('hpay', 'Your last 3 months of payslips (or pension statements)', 'Shows you can support the visit.'));
-    items.push(item('hbank', 'Your last 3 months of bank statements'));
+    items.push(item('hbank', 'Your last 3 months of bank statements', fundsNote(false)));
   }
 
   const kinship = [];
@@ -51,7 +59,7 @@ const travellerItems = t => {
     item('form', 'Application form 119031, typed, printed back-to-back, signed', 'Download it pre-filled under Letters, check every field, then sign.'),
     item('ins', 'Travel medical insurance, €30,000, whole trip, all Schengen countries', 'Credit-card insurance is not accepted.'),
     item('fly', 'Return flight reservation', 'A reservation only; buy tickets after the visa.'),
-    item('bank', 'Bank statements for the last 3 months', 'Explain any large recent deposits.'),
+    item('bank', 'Bank statements for the last 3 months', 'Explain any large recent deposits.' + (state.trip.payer === 'self' ? ' ' + fundsNote(true) : '')),
     item('bal', 'Bank balance confirmation letter', 'From the same bank, recent date.')
   ];
   if (t.status === 'retired') {

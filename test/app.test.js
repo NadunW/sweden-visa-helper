@@ -25,6 +25,31 @@ test('opens with sample data: two travellers, checklists and fees', () => {
   assert.match(text('#fees'), /LKR 117,944/);
 });
 
+test('shows the money to show (SEK 700 a day) in the header and checklists', async () => {
+  // Sample stay: 15 Apr – 28 Jun 2027 = 75 days, 2 travellers, host pays
+  assert.match(text('#funds'), /SEK 105,000 ?money the host should show: SEK 700 a day × 75 days × 2 travellers/);
+  const hostBank = d.querySelector('[data-c="h:hbank"]').closest('li');
+  assert.match(hostBank.textContent, /at least SEK 105,000/);
+  assert.doesNotMatch(d.querySelector('[data-c="t:t1:bank"]').closest('li').textContent, /SEK/);
+
+  const payer = d.querySelector('[data-s="trip"][data-f="payer"]');
+  payer.value = 'self'; fire(payer, 'input');
+  await wait();
+  assert.match(text('#funds'), /money the travellers should show/);
+  assert.equal(d.querySelector('[data-c="h:hbank"]'), null, 'host statements not needed');
+  assert.match(d.querySelector('[data-c="t:t1:bank"]').closest('li').textContent, /at least SEK 52,500 \(SEK 700 a day × 75 days\)/);
+
+  const dep = d.querySelector('[data-s="trip"][data-f="depart"]');
+  dep.value = '2027-05-14'; fire(dep, 'input');
+  await wait();
+  assert.match(text('#funds'), /SEK 42,000/, '30 days × 2 travellers');
+
+  payer.value = 'host'; fire(payer, 'input');
+  dep.value = '2027-06-28'; fire(dep, 'input');
+  await wait();
+  assert.match(text('#funds'), /SEK 105,000/);
+});
+
 test('checklist links to the official forms', () => {
   const hrefs = [...d.querySelectorAll('#checks a')].map(a => a.href);
   assert.ok(hrefs.some(h => h.includes('241011')), 'invitation form 241011');
@@ -120,6 +145,7 @@ test('start blank resets to one empty traveller', () => {
   d.querySelector('#blankBtn').click();
   assert.equal(d.querySelectorAll('.tcard').length, 1);
   assert.match(text('#alerts'), /Add arrival and departure dates/);
+  assert.match(text('#funds'), /add your travel dates/);
 });
 
 test('Next and Back buttons step through the sections in order', () => {
