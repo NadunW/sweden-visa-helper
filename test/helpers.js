@@ -110,4 +110,4 @@ function captureDownloads(win) {
   return saved;
 }
 
-module.exports = { JSZip, PDFLib, makeDom, wait, until, bytes, readBlob, realForms, captureDownloads };
+module.exports = { JSZip, PDFLib, FIELDS, makeDom, wait, until, bytes, readBlob, realForms, formFile, captureDownloads };
