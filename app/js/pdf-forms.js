@@ -131,7 +131,8 @@ const values241011 = t => {
       'Are any other persons applying for visa at the same time as the applicant?': others.length ? 'Yes' : 'No',
       'Are you related to the applicant?': related ? 'Yes' : 'No',
       'Marital status of the applicant': { Single: 'Unmarried', Married: 'Married', Divorced: 'Divorced', 'Widow(er)': 'Widowed' }[t.marital],
-      'Type of leave from work': t.status === 'employed' ? t.leave || 'Holiday' : '',
+      // A leave type the user chose is always used; employed and self-employed travellers default to holiday
+      'Type of leave from work': t.leave || (t.status === 'employed' || t.status === 'self' ? 'Holiday' : ''),
       'Has the applicant been in Sweden during the last five-year period?': t.sweden5y || 'No',
       'Does the applicant have relatives who live in Sweden?': related ? 'Yes' : '',
       'Does the applicant have travel medical insurance for the journey and stay in Sweden?': state.checks[travellerPrefix(t) + 'ins'] ? 'Yes' : ''

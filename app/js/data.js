@@ -171,7 +171,7 @@ const TRAVELLER_FIELDS = [
   ['issuedBy', 'Passport issued by (country)', 'text', 'Sri Lanka'],
   ['jobTitle', 'Job title, if working'],
   ['employedSince', 'Employed since, if working', 'text', 'e.g. 2015'],
-  ['leave', 'Leave from work, if employed', 'select', selectOptions(['Holiday', 'Leave of absence'])],
+  ['leave', 'Leave from work, if working', 'select', [['', 'Not working / not chosen'], ...selectOptions(['Holiday', 'Leave of absence'])]],
   ['sweden5y', 'In Sweden during the last 5 years?', 'select', selectOptions(['No', 'Yes'])],
   ['swedenWhen', 'If yes, when'],
   ['fingerprints', 'Fingerprints taken for a Schengen visa before?', 'select', selectOptions(['No', 'Yes'])],

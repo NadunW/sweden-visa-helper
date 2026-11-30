@@ -1,6 +1,6 @@
 {
   "name": "sweden-visa-helper",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Step-by-step helper for Sweden Schengen visit visa applications from Sri Lanka",
   "scripts": {

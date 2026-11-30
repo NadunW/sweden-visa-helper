@@ -199,27 +199,52 @@ test('section 7: employed traveller, leave "Leave of absence"', async () => {
 test('section 7: an employed traveller who never chose a leave type gets "Holiday"', async () => {
   w.eval("delete travellerById('t1').leave");
   expectFields(await fill('t1'), { radios: { [F.leave]: 'Holiday' } });
+  await set('t1', 'leave', '');
+  expectFields(await fill('t1'), { radios: { [F.leave]: 'Holiday' } });
 });
 
-test('section 7: self-employed traveller', async () => {
+test('section 7: the leave dropdown starts empty, so "Holiday" is only shown when chosen', async () => {
+  await set('t1', 'leave', '');
+  const el = d.querySelector('[data-t="t1"][data-f="leave"]');
+  assert.equal(el.value, '');
+  assert.equal(el.options[el.selectedIndex].textContent, 'Not working / not chosen');
+  w.eval("delete travellerById('t1').leave; renderForms()");
+  assert.equal(d.querySelector('[data-t="t1"][data-f="leave"]').value, '', 'nothing saved shows as empty, not as Holiday');
+});
+
+test('section 7: self-employed traveller, leave defaults to "Holiday"', async () => {
   await set('t1', 'status', 'self');
   await set('t1', 'jobTitle', 'Shop owner');
   await set('t1', 'occupation', 'Perera Stores, Kandy');
+  await set('t1', 'leave', '');
   expectFields(await fill('t1'), {
-    text: { [F.support]: 'Income from own business', [F.job]: 'Shop owner', [F.employer]: 'Perera Stores, Kandy', [F.since]: '' }
+    text: { [F.support]: 'Income from own business', [F.job]: 'Shop owner', [F.employer]: 'Perera Stores, Kandy', [F.since]: '' },
+    radios: { [F.leave]: 'Holiday' }
   });
+  await set('t1', 'leave', 'Leave of absence');
+  expectFields(await fill('t1'), { radios: { [F.leave]: 'Leave of absence' } });
+});
+
+test('section 7: work status "Other" with leave "Holiday" chosen', async () => {
+  await set('t1', 'status', 'other');
+  await set('t1', 'leave', 'Holiday');
+  expectFields(await fill('t1'), { text: { [F.support]: 'Supported by family' }, radios: { [F.leave]: 'Holiday' } });
+  await set('t1', 'leave', 'Leave of absence');
+  expectFields(await fill('t1'), { radios: { [F.leave]: 'Leave of absence' } });
 });
 
 test('section 7: retired traveller has no employer or leave', async () => {
   await set('t1', 'status', 'retired');
+  await set('t1', 'leave', '');
   expectFields(await fill('t1'), {
     text: { [F.support]: 'Pension', [F.job]: 'Retired', [F.employer]: '', [F.since]: '', [F.leaveOther]: '' },
     radios: { [F.leave]: undefined }
   });
 });
 
-test('section 7: traveller supported by family', async () => {
+test('section 7: work status "Other" with no leave chosen', async () => {
   await set('t1', 'status', 'other');
+  await set('t1', 'leave', '');
   await set('t1', 'jobTitle', '');
   expectFields(await fill('t1'), {
     text: { [F.support]: 'Supported by family', [F.job]: '', [F.employer]: '' },
